@@ -1,4 +1,9 @@
-from skills.web_scraper.scripts.universal_scraper import select_tier
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+
+from universal_scraper import select_tier
 
 
 def test_tier0_static_and_reddit():
