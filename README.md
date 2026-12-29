@@ -1,7 +1,7 @@
-# ⚡ y-stack (WiseStack): Unified Single-Entry AI Systems & Execution OS
+# ⚡ y-stack: Single-Entry Design-Time AI Systems Controller
 ### Operator: Yash Sharma (@yashh-stack) · CS-ops-to-AI-engineer · TraceOps AI Runtime Standard
 
-`y-stack` is a single-entry autonomous engineering controller, 4-tier skill router, security gate, and hackathon shipping pipeline built for **Google Antigravity**, **Claude Code**, and agentic development environments.
+`y-stack` is a **design-time** autonomous engineering controller, 4-tier skill router, security gate, and shipping pipeline built for **Google Antigravity**, **Claude Code**, and agentic development environments (not an in-path `<15 ms` runtime router).
 
 ```text
 [ROUTED | Skills: y-stack, architect, vercel-react-best-practices | Intel/Resources: .agent/workflows/architect.md, arch.md | Mode: caveman]
@@ -35,8 +35,7 @@ User Prompt
    ▼
 [4. Tier D: Startup & Brand Execution Tracks]
    ├─ TraceOps AI: <15 ms p95 hot-path, SHADOW -> ENFORCE, async cold-path telemetry
-   ├─ AeroBaori OS / Baori Labs: -16.0°C modeled Tmrt, ESP32 + SHT31 Stull wet-bulb gating
-   └─ LinkedIn & B2B AI/ML/Eval: 08:30 IST flywheel, calm terminal voice, $500-$5K audit CTA
+   └─ B2B AI/ML/Eval: calm terminal voice, benchmark-grounded teardowns
 ```
 
 ---
@@ -55,7 +54,7 @@ Every external `SKILL.md`, script, hook, or remote resource must pass a zero-tru
 ## ⚡ Core Invariants (Failure-Cases-First)
 
 1. **Deterministic State Machine Primacy**: *"LLMs advise; the deterministic state machine decides."*
-2. **Sub-15ms Hot-Path Latency Budget**: Strict `<15 ms` p95 CPU hot-path SLO (`7.11 ms` verified baseline; `<0.35 ms` Tier-1 loop interception).
+2. **Sub-15ms Hot-Path Latency Budget (TraceOps AI Runtime)**: Strict `<15 ms` p95 CPU hot-path SLO (`0.0267 ms` Tier-1 loop catch; `2.77 ms` p50 / `4.73 ms` p95 Tier-2 cached `pgvector`; `0 ms` Tier-3 async OTLP; `43/43` pytest).
 3. **State Machine Integrity**: Explicit `SHADOW → ENFORCE` transitions with circuit-breaker trip states.
 4. **Decoupled Cold-Path Telemetry**: OpenTelemetry spans, async DB writes, and LLM-as-a-judge evals run off the hot path.
 5. **Caveman Default Output**: Sentence-1 technical delivery, strict Pydantic V2 / Zod types, `[VERIFY]` on unmeasured metrics, zero filler.
@@ -73,7 +72,7 @@ Every external `SKILL.md`, script, hook, or remote resource must pass a zero-tru
 | **`/rag`** | Retrieval | Hybrid RAG auditing | pgvector HNSW + BM25 + RRF + Cross-Encoder rerank |
 | **`/eval` / `/ml`** | Benchmarks | Evaluation harnesses | Faithfulness, Recall@K, macro F1, p95 latency gates |
 | **`/deploy`** | DevOps | Multi-stage containers | Non-root Dockerfiles, GCP Cloud Run, CI/CD regression gates |
-| **`/linkedin`** | Distribution | B2B AI/ML authority | 08:30 IST flywheel, calm terminal voice, `$500–$5K` audit CTA |
+| **`/linkedin`** | Distribution | B2B AI/ML authority | Calm terminal voice, benchmark-grounded teardowns |
 | **`/review`** | SRE Ops | Root-cause analysis | `🔴bug` > `🟡risk` > `🔵nit` severity hierarchy |
 | **`/jd`** | Career Ops | Targeted capability mapping | Grounded to verified metrics (`71.8s` Redrob Ranker, `93%+` F1) |
 
