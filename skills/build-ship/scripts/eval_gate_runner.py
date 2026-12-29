@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Automated Eval Gate Runner."""
 import sys
 

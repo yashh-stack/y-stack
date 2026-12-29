@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """TraceOps Hot-Path Latency Budget Simulator."""
 import statistics
 import sys
