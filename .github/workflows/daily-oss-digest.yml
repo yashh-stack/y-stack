@@ -1,0 +1,43 @@
+name: Daily OSS Intelligence Digest
+
+on:
+  schedule:
+    # 08:00 UTC = 13:30 IST
+    - cron: '0 8 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Skip outbound webhook POST'
+        required: false
+        default: 'false'
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  oss-digest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run Daily OSS Digest
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ZAPIER_OSS_WEBHOOK_URL: ${{ secrets.ZAPIER_OSS_WEBHOOK_URL }}
+          DRY_RUN: ${{ inputs.dry_run || 'false' }}
+        run: |
+          python scripts/cloud_oss_digest.py --output-dir digest_out
+
+      - name: Upload Digest Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-oss-digest
+          path: digest_out/
+          retention-days: 14

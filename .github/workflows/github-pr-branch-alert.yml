@@ -1,0 +1,64 @@
+name: GitHub PR & Branch Alert
+
+on:
+  schedule:
+    - cron: '15 3 * * *'    # 08:45 IST daily
+    - cron: '15 */6 * * *'  # Every 6 hours
+  workflow_dispatch:
+    inputs:
+      owner:
+        description: 'GitHub owner to audit'
+        required: false
+        default: 'yashh-stack'
+      stale_pr_days:
+        description: 'Days before an open PR is marked stale'
+        required: false
+        default: '7'
+      stale_branch_days:
+        description: 'Days before a non-default branch is marked stale'
+        required: false
+        default: '14'
+      dry_run:
+        description: 'Skip Zapier webhook delivery'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  pr-branch-alert:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run PR & Branch Alert scan
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
+          ZAPIER_PR_WEBHOOK_URL: ${{ secrets.ZAPIER_PR_WEBHOOK_URL }}
+        run: |
+          ARGS="--owner ${{ inputs.owner || 'yashh-stack' }} --stale-pr-days ${{ inputs.stale_pr_days || '7' }} --stale-branch-days ${{ inputs.stale_branch_days || '14' }} --output-json alert-payload.json --output-md alert-summary.md"
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            ARGS="$ARGS --dry-run"
+          fi
+          python scripts/cloud_pr_branch_alert.py $ARGS
+          cat alert-summary.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload alert artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pr-branch-alert-report
+          path: |
+            alert-payload.json
+            alert-summary.md
+          retention-days: 14
